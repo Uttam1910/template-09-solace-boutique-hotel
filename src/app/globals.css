@@ -1,0 +1,245 @@
+@import 'tailwindcss';
+
+/* Theme is driven by a `data-theme` attribute on <html>, set before paint. */
+@custom-variant dark (&:where([data-theme='dark'], [data-theme='dark'] *));
+
+/* ---------------------------------------------------------------- light theme */
+:root {
+  color-scheme: light;
+
+  --bg: #f4f0e8;
+  --surface: #ece5d8;
+  --surface-2: #e2d9c8;
+  --line: #d6ccb9;
+  --line-strong: #bdb09a;
+  --ink: #232019;
+  --ink-2: #46423a;
+  --muted: #6f6a5e;
+  --accent: #8a6a3b;
+  --accent-hover: #6e5430;
+  --on-accent: #f7f3ea;
+  --olive: #59614c;
+
+  /* artwork palette — warm limestone morning */
+  --art-sky-top: #c6d0d1;
+  --art-sky-bottom: #f0e4d0;
+  --art-haze: #efe6d6;
+  --art-far: #a9afa5;
+  --art-mid: #7e876f;
+  --art-near: #626b52;
+  --art-ground: #4c543f;
+  --art-stone: #e3dac9;
+  --art-stone-2: #cec2ad;
+  --art-shadow: #2b2a24;
+  --art-wood: #7a6248;
+  --art-wood-2: #a08865;
+  --art-foliage: #6e7a5c;
+  --art-foliage-2: #58634a;
+  --art-water: #97a9a4;
+  --art-water-2: #b0c0b9;
+  --art-light: #fff4de;
+  --art-brass: #a9803f;
+  --art-linen: #f5eee0;
+  --art-night-top: #1b2028;
+  --art-night-bottom: #3b3b34;
+}
+
+/* ----------------------------------------------------------------- dark theme */
+/* Designed as its own palette: warm black, bronze light, sunk stone — not an
+   inversion of the light values. */
+[data-theme='dark'] {
+  color-scheme: dark;
+
+  --bg: #131210;
+  --surface: #1c1a16;
+  --surface-2: #24211b;
+  --line: #322e27;
+  --line-strong: #474137;
+  --ink: #ece5d7;
+  --ink-2: #c8c0b1;
+  --muted: #938c7f;
+  --accent: #c09a5e;
+  --accent-hover: #d5b075;
+  --on-accent: #16140f;
+  --olive: #8a9179;
+
+  --art-sky-top: #262c34;
+  --art-sky-bottom: #4a4136;
+  --art-haze: #3a3830;
+  --art-far: #3e443f;
+  --art-mid: #333a31;
+  --art-near: #272c24;
+  --art-ground: #1e211b;
+  --art-stone: #2b2822;
+  --art-stone-2: #383328;
+  --art-shadow: #0b0a08;
+  --art-wood: #4a3b2b;
+  --art-wood-2: #5e4c36;
+  --art-foliage: #3a452f;
+  --art-foliage-2: #2c3524;
+  --art-water: #2e3a3a;
+  --art-water-2: #3d4a48;
+  --art-light: #e8c88e;
+  --art-brass: #c09a5e;
+  --art-linen: #b6ab96;
+  --art-night-top: #0a0c10;
+  --art-night-bottom: #17170f;
+}
+
+@theme inline {
+  --color-bg: var(--bg);
+  --color-surface: var(--surface);
+  --color-surface-2: var(--surface-2);
+  --color-line: var(--line);
+  --color-line-strong: var(--line-strong);
+  --color-ink: var(--ink);
+  --color-ink-2: var(--ink-2);
+  --color-muted: var(--muted);
+  --color-accent: var(--accent);
+  --color-accent-hover: var(--accent-hover);
+  --color-on-accent: var(--on-accent);
+  --color-olive: var(--olive);
+
+  --font-display: var(--font-display), 'Iowan Old Style', 'Palatino Linotype', Georgia, serif;
+  --font-sans: var(--font-sans), ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif;
+
+  --radius-none: 0px;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    -webkit-text-size-adjust: 100%;
+  }
+
+  body {
+    background-color: var(--bg);
+    color: var(--ink);
+    font-family: var(--font-sans), ui-sans-serif, system-ui, sans-serif;
+    font-size: 1rem;
+    line-height: 1.65;
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4 {
+    font-family: var(--font-display), 'Iowan Old Style', Georgia, serif;
+    font-weight: 300;
+    line-height: 1.06;
+    letter-spacing: -0.015em;
+    text-wrap: balance;
+  }
+
+  p {
+    text-wrap: pretty;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 3px;
+    border-radius: 1px;
+  }
+
+  ::selection {
+    background: var(--accent);
+    color: var(--on-accent);
+  }
+
+  hr {
+    border-color: var(--line);
+  }
+}
+
+@layer components {
+  /* Page gutter, used by every section. */
+  .shell {
+    width: 100%;
+    max-width: 88rem;
+    margin-inline: auto;
+    padding-inline: 1.25rem;
+  }
+
+  @media (min-width: 640px) {
+    .shell {
+      padding-inline: 2rem;
+    }
+  }
+
+  @media (min-width: 1024px) {
+    .shell {
+      padding-inline: 3rem;
+    }
+  }
+
+  /* Small letter-spaced label used above headings and on meta rows. */
+  .label {
+    font-size: 0.6875rem;
+    line-height: 1.2;
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+    font-weight: 500;
+    color: var(--muted);
+  }
+
+  .display {
+    font-family: var(--font-display), 'Iowan Old Style', Georgia, serif;
+    font-weight: 300;
+  }
+
+  /* Editorial body copy — measured for reading, not for filling the column. */
+  .copy {
+    color: var(--ink-2);
+    max-width: 62ch;
+  }
+
+  .copy p + p {
+    margin-top: 1.1em;
+  }
+
+  .rule {
+    height: 1px;
+    background: var(--line);
+  }
+
+  /* Underline that grows from the left on hover — the only link flourish used. */
+  .link-quiet {
+    position: relative;
+    display: inline-block;
+    padding-bottom: 2px;
+  }
+
+  .link-quiet::after {
+    content: '';
+    position: absolute;
+    left: 0;
+    bottom: 0;
+    height: 1px;
+    width: 100%;
+    background: currentColor;
+    transform: scaleX(0.999);
+    transform-origin: left;
+    transition: transform 400ms cubic-bezier(0.2, 0.6, 0.2, 1);
+  }
+
+  .link-quiet:hover::after {
+    transform: scaleX(0);
+    transform-origin: right;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
