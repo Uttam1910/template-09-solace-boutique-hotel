@@ -2,7 +2,7 @@ import Link from 'next/link'
 import { ArrowRight } from 'lucide-react'
 import type { ReactNode } from 'react'
 
-type Variant = 'solid' | 'outline' | 'quiet'
+type Variant = 'solid' | 'outline'
 
 const base =
   'inline-flex items-center justify-center gap-2.5 min-h-11 px-6 text-[0.8125rem] uppercase tracking-[0.18em] transition-colors duration-300'
@@ -10,7 +10,6 @@ const base =
 const variants: Record<Variant, string> = {
   solid: 'bg-ink text-bg hover:bg-accent hover:text-on-accent',
   outline: 'border border-line-strong text-ink hover:border-ink hover:bg-ink hover:text-bg',
-  quiet: 'px-0 text-ink hover:text-accent',
 }
 
 interface ButtonLinkProps {
@@ -36,7 +35,7 @@ export function ButtonLink({
   )
 }
 
-/** Text link with the growing-rule underline used throughout the editorial pages. */
+/** Quiet text link with the wiping underline, used across the editorial pages. */
 export function TextLink({
   href,
   children,

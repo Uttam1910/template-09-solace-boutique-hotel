@@ -16,9 +16,7 @@ const ratios = {
   hero: 'aspect-[4/5] sm:aspect-[16/10] lg:aspect-[21/9]',
   wide: 'aspect-[16/9]',
   landscape: 'aspect-[3/2]',
-  square: 'aspect-square',
   portrait: 'aspect-[4/5]',
-  tall: 'aspect-[3/4]',
   panel: 'aspect-[4/5] md:aspect-[4/3]',
 } as const
 

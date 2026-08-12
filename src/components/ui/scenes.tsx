@@ -374,7 +374,7 @@ function Pool(rng: Rng, ids: Ids) {
       {/* far terrace with two loungers */}
       <rect y="388" width={W} height={n(waterTop - 388)} fill="var(--art-stone)" />
       {[250, 830].map((x) => (
-        <g key={x} transform={`translate(${x} 462)`}>
+        <g key={x} transform={`translate(${x} 452) scale(0.72)`}>
           <ellipse cx="76" cy="4" rx="86" ry="7" fill="var(--art-shadow)" opacity="0.14" />
           <path d="M0,0 L9,-32 L118,-32 L118,0 Z" fill="var(--art-linen)" />
           <path d="M100,-32 L146,-70 L160,-56 L118,-26 Z" fill="var(--art-linen)" />
@@ -678,7 +678,16 @@ function Night(rng: Rng, ids: Ids) {
   return (
     <>
       <rect width={W} height={H} fill={`url(#${ids.night})`} />
-      <ellipse cx="620" cy="240" rx="640" ry="150" fill="var(--art-haze)" opacity="0.4" transform="rotate(-14 620 240)" />
+      {/* the band of the galaxy, drawn as a soft glow rather than a shape */}
+      <ellipse
+        cx="620"
+        cy="240"
+        rx="660"
+        ry="170"
+        fill={`url(#${ids.glow})`}
+        opacity="0.5"
+        transform="rotate(-14 620 240)"
+      />
       {stars.map((star, index) => (
         <circle
           key={index}
@@ -689,8 +698,8 @@ function Night(rng: Rng, ids: Ids) {
           opacity={n(star.opacity)}
         />
       ))}
-      <path d={ridgePath(rng, 560, 46, 5)} fill="var(--art-far)" />
-      <path d={ridgePath(rng, 660, 30, 6)} fill="var(--art-ground)" />
+      <path d={ridgePath(rng, 560, 46, 5)} fill="var(--art-night-ridge)" />
+      <path d={ridgePath(rng, 660, 30, 6)} fill="var(--art-night-ridge-2)" />
       {/* a single lantern on the near slope */}
       <g transform={`translate(${n(between(rng, 220, 960))} 720)`}>
         <circle cx="0" cy="-16" r="70" fill={`url(#${ids.glow})`} />

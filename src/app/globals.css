@@ -16,9 +16,7 @@
   --ink-2: #46423a;
   --muted: #6f6a5e;
   --accent: #8a6a3b;
-  --accent-hover: #6e5430;
   --on-accent: #f7f3ea;
-  --olive: #59614c;
 
   /* artwork palette — warm limestone morning */
   --art-sky-top: #c6d0d1;
@@ -42,6 +40,8 @@
   --art-linen: #f5eee0;
   --art-night-top: #1b2028;
   --art-night-bottom: #3b3b34;
+  --art-night-ridge: #161b21;
+  --art-night-ridge-2: #0d1014;
 }
 
 /* ----------------------------------------------------------------- dark theme */
@@ -59,9 +59,7 @@
   --ink-2: #c8c0b1;
   --muted: #938c7f;
   --accent: #c09a5e;
-  --accent-hover: #d5b075;
   --on-accent: #16140f;
-  --olive: #8a9179;
 
   --art-sky-top: #262c34;
   --art-sky-bottom: #4a4136;
@@ -84,6 +82,8 @@
   --art-linen: #b6ab96;
   --art-night-top: #0a0c10;
   --art-night-bottom: #17170f;
+  --art-night-ridge: #0a0d11;
+  --art-night-ridge-2: #050709;
 }
 
 @theme inline {
@@ -96,14 +96,10 @@
   --color-ink-2: var(--ink-2);
   --color-muted: var(--muted);
   --color-accent: var(--accent);
-  --color-accent-hover: var(--accent-hover);
   --color-on-accent: var(--on-accent);
-  --color-olive: var(--olive);
 
   --font-display: var(--font-display), 'Iowan Old Style', 'Palatino Linotype', Georgia, serif;
   --font-sans: var(--font-sans), ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif;
-
-  --radius-none: 0px;
 }
 
 @layer base {
@@ -199,12 +195,7 @@
     margin-top: 1.1em;
   }
 
-  .rule {
-    height: 1px;
-    background: var(--line);
-  }
-
-  /* Underline that grows from the left on hover — the only link flourish used. */
+  /* A hairline under a link that wipes away on hover — the one link flourish. */
   .link-quiet {
     position: relative;
     display: inline-block;
@@ -219,7 +210,7 @@
     height: 1px;
     width: 100%;
     background: currentColor;
-    transform: scaleX(0.999);
+    transform: scaleX(1);
     transform-origin: left;
     transition: transform 400ms cubic-bezier(0.2, 0.6, 0.2, 1);
   }

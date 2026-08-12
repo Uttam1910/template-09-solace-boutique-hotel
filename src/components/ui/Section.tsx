@@ -1,4 +1,4 @@
-import type { ElementType, ReactNode } from 'react'
+import type { ReactNode } from 'react'
 
 interface SectionProps {
   children: ReactNode
@@ -9,7 +9,6 @@ interface SectionProps {
   className?: string
   /** Set `false` for full-bleed bands that manage their own gutters. */
   contained?: boolean
-  as?: ElementType
 }
 
 const tones: Record<NonNullable<SectionProps['tone']>, string> = {
@@ -31,12 +30,11 @@ export function Section({
   size = 'normal',
   className = '',
   contained = true,
-  as: Tag = 'section',
 }: SectionProps) {
   return (
-    <Tag id={id} className={`${tones[tone]} ${sizes[size]} ${className}`.trim()}>
+    <section id={id} className={`${tones[tone]} ${sizes[size]} ${className}`.trim()}>
       {contained ? <div className="shell">{children}</div> : children}
-    </Tag>
+    </section>
   )
 }
 

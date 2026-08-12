@@ -76,7 +76,7 @@ export default function ContactPage() {
                   </span>
                 ))}
               </span>
-              <span className="mt-6 block">
+              <span className="mt-6 flex flex-col items-start">
                 <a
                   href={`mailto:${site.contact.email}`}
                   className="link-quiet inline-block py-1 text-ink transition-colors hover:text-accent"
